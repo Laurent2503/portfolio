@@ -187,18 +187,18 @@
 
     <article class="pcard reveal" data-tags="genai">
       <div class="media">
-        <svg class="pipeline" viewBox="0 0 400 225" role="img" aria-label="Airlock pipeline: planner, sandboxed worker, checks, controller, then commit or roll back and retry">
+        <svg class="pipeline" viewBox="0 0 400 225" role="img" aria-label="Airlock pipeline: task, sandboxed worker, clean-room checks, controller, then commit or roll back with an optional retry">
           <defs>
             <linearGradient id="airlock-grad" x1="0" x2="1"><stop offset="0" stop-color="#F0656F"/><stop offset="1" stop-color="#7462BE"/></linearGradient>
             <marker id="airlock-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7C879D"/></marker>
           </defs>
           <text x="200" y="30" class="lbl">EACH CODING TASK RUNS AS A TRANSACTION</text>
           <rect class="box" x="12" y="62" width="80" height="48" rx="8"/>
-          <text x="52" y="84">planner</text><text x="52" y="99" class="lbl">task contract</text>
+          <text x="52" y="84">task</text><text x="52" y="99" class="lbl">issue + repo</text>
           <rect class="box hot" x="108" y="62" width="80" height="48" rx="8"/>
           <text x="148" y="84">worker</text><text x="148" y="99" class="lbl">sandbox</text>
           <rect class="box" x="204" y="62" width="80" height="48" rx="8"/>
-          <text x="244" y="84">checks</text><text x="244" y="99" class="lbl">tests + review</text>
+          <text x="244" y="84">clean room</text><text x="244" y="99" class="lbl">checks + tests</text>
           <rect class="box hot" x="300" y="62" width="88" height="48" rx="8"/>
           <text x="344" y="84">controller</text><text x="344" y="99" class="lbl">plain code</text>
           <path class="arrow" d="M92 86H106"/><path class="arrow" d="M188 86H202"/><path class="arrow" d="M284 86H298"/>
@@ -208,30 +208,31 @@
           <rect x="336" y="152" width="58" height="26" rx="13" class="ok" opacity=".9"/>
           <text x="365" y="169" style="fill:#0A1430">commit</text>
           <path class="arrow" d="M250 165C190 165 148 160 148 114"/>
-          <text x="196" y="190" class="lbl">one retry with reasons</text>
+          <text x="196" y="190" class="lbl">optional retry with reasons</text>
         </svg>
       </div>
       <div class="body">
-        <div class="meta"><span>Applied Generative AI &middot; Georgetown</span><span class="status">In progress &middot; Fall 2026</span></div>
+        <div class="meta"><span>Applied Generative AI &middot; Georgetown</span><span>Dec 2026</span></div>
         <h3>Airlock</h3>
-        <p class="sub">Safer coding agents through sandboxing</p>
-        <p>Coding agents run real shell commands, and when they make a mistake it's already on
-          disk before anyone can review it. Some have deleted databases, and some pass tests
-          by simply editing the tests. In Airlock, every task runs in an isolated sandbox and
-          only the final patch comes out. The patch gets checked by a policy checker, the
-          tests, extra tests written by an agent, and a reviewer agent looking for test
-          tampering. Then a simple controller either commits it or rolls everything back.</p>
+        <p class="sub">A transaction gate for coding agents</p>
+        <p>Coding agents can change a repository, and even its tests, before anyone reviews
+          their work. In this team project, every task runs like a database transaction. The
+          agent works in an isolated sandbox and only its patch comes out. The patch is then
+          checked in a clean environment, and plain code decides whether to commit it or roll
+          it back.</p>
         <ul>
-          <li>We're testing it on <b>SWE-bench Pro</b>, <b>SWE-bench Multilingual</b> and
-            <b>Impossible-SWEbench</b> (where the only way to pass is to cheat), plus 40 trap
-            tasks we're writing ourselves and a set of simulated crashes.</li>
-          <li>We're comparing three sandbox types: git worktrees, Docker containers and
-            smolvm microVMs.</li>
+          <li>Our best gate was <b>91.3%</b> accurate on 300 attempts across 30
+            <b>SWE-bench Pro</b> tasks, compared to 73.3% when only running the existing tests.</li>
+          <li>It accepted <b>none of the 210 bad patches</b>, while the existing tests alone let
+            56 through. The tradeoff is that it also rejected 26 of the 90 good ones.</li>
+          <li>The biggest improvement came from an LLM agent that writes new tests from the
+            issue without ever seeing the patch.</li>
         </ul>
-        <p class="goal">Our goal: accept fewer than 10% of cheating patches, reject fewer than
-          10% of correct ones, and fully restore the previous state after every crash.</p>
-        <div class="tech"><span>multi-agent</span><span>LLM agents</span><span>mini-swe-agent</span>
-          <span>Docker</span><span>microVMs</span><span>SWE-bench</span></div>
+        <div class="entry-links">
+          <a href="https://github.com/gu-dsan6725/fall-2026-final-project-team-11" target="_blank" rel="noopener">Code &nearr;</a>
+        </div>
+        <div class="tech"><span>LLM agents</span><span>evaluation</span><span>mini-swe-agent</span>
+          <span>Docker</span><span>SWE-bench Pro</span><span>pytest</span></div>
       </div>
     </article>
 
