@@ -5,25 +5,26 @@
    - pd05849.github.io: calm serif type, mono labels, sticky nav, rows with a
      thumbnail left / text right, light + dark themes.
    - viviluccioli/portfolio: project cards with filter buttons and glowing edges.
-   Palette: one navy accent throughout (light blue in dark mode).
+   Palette: navy for text and buttons, burgundy (#800020) for small
+   accents: section underlines, bullets, card edges. Both are lighter in dark mode.
    ========================================================================== */
 
 :root{
   --paper:#FAFAFC; --panel:#FFFFFF; --ink:#121826; --muted:#475069; --faint:#667089;
-  --rule:#DFE3EC; --accent:#1F3A93; --accent-soft:#E7ECF8;
+  --rule:#DFE3EC; --accent:#1F3A93; --accent-soft:#E7ECF8; --red:#800020;
   --shadow:0 1px 2px rgba(18,24,38,.05), 0 8px 24px rgba(18,24,38,.05);
   --diagram-bg:#0A1430;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --paper:#0B0F19; --panel:#131A28; --ink:#E9EDF5; --muted:#A5AFC4; --faint:#7C879D;
-    --rule:#232C3D; --accent:#9DB4F2; --accent-soft:#18213A;
+    --rule:#232C3D; --accent:#9DB4F2; --accent-soft:#18213A; --red:#DB5A78;
     --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
   }
 }
 :root[data-theme="dark"]{
   --paper:#0B0F19; --panel:#131A28; --ink:#E9EDF5; --muted:#A5AFC4; --faint:#7C879D;
-  --rule:#232C3D; --accent:#9DB4F2; --accent-soft:#18213A;
+  --rule:#232C3D; --accent:#9DB4F2; --accent-soft:#18213A; --red:#DB5A78;
   --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
 }
 
@@ -114,7 +115,7 @@ h2{
   position:relative;
 }
 h2::after{ /* short gradient underline */
-  content:""; position:absolute; left:0; bottom:-1px; width:44px; height:2px; background:var(--accent);
+  content:""; position:absolute; left:0; bottom:-1px; width:44px; height:2px; background:var(--red);
 }
 h3{
   font-family:"Inter",system-ui,sans-serif; font-weight:600; font-size:22px;
@@ -138,7 +139,7 @@ h3{
 /* same bullets as the experience entries */
 .duo .card ul.plain{margin:12px 0 0; padding-left:19px; color:var(--muted);}
 .duo .card ul.plain li{margin-bottom:6px;}
-.duo .card ul.plain li::marker{color:var(--accent);}
+.duo .card ul.plain li::marker{color:var(--red);}
 
 /* ---------- rows: thumbnail left, text right (experience, athletics) ---------- */
 .entry{
@@ -177,7 +178,7 @@ h3{
 .entry-text p{margin:12px 0 0; color:var(--muted);}
 .entry-text ul, .pcard ul{margin:12px 0 0; padding-left:19px; color:var(--muted);}
 .entry-text li, .pcard li{margin-bottom:6px;}
-.entry-text li::marker, .pcard li::marker{color:var(--accent);}
+.entry-text li::marker, .pcard li::marker{color:var(--red);}
 
 .tech{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;}
 .tech span{
@@ -206,9 +207,9 @@ h3{
 }
 .pcard::before{ /* accent top edge that lights up on hover */
   content:""; position:absolute; top:0; left:0; right:0; height:3px; z-index:2;
-  background:var(--accent); opacity:.35; transition:opacity .2s;
+  background:var(--red); opacity:.35; transition:opacity .2s;
 }
-.pcard:hover{transform:translateY(-3px); box-shadow:0 14px 36px rgba(31,58,147,.18);}
+.pcard:hover{transform:translateY(-3px); box-shadow:0 14px 36px rgba(128,0,32,.16);}
 .pcard:hover::before{opacity:1;}
 .pcard[hidden]{display:none;}
 .pcard .media{aspect-ratio:16/9; border-bottom:1px solid var(--rule); display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr); place-items:center; overflow:hidden;}
@@ -238,11 +239,11 @@ h3{
 /* Airlock pipeline diagram (inline SVG in the card media) */
 .pipeline{width:100%; height:100%; display:block; background:var(--diagram-bg);}
 .pipeline .box{fill:#131C38; stroke:rgba(174,184,208,.35);}
-.pipeline .hot{stroke:#9DB4F2; stroke-width:1.5;}
+.pipeline .hot{stroke:#DB5A78; stroke-width:1.5;}
 .pipeline text{font-family:"Inter",system-ui,sans-serif; font-size:11px; fill:#DDE3F0; text-anchor:middle;}
 .pipeline .lbl{font-size:9px; fill:#8E99B5;}
 .pipeline .arrow{stroke:#7C879D; stroke-width:1.2; fill:none; marker-end:url(#airlock-arrow);}
-.pipeline .ok{fill:#6FD3A0;} .pipeline .no{fill:#1F3A93; stroke:#9DB4F2;}
+.pipeline .ok{fill:#6FD3A0;} .pipeline .no{fill:#800020; stroke:#DB5A78;}
 
 /* ---------- skills ---------- */
 .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:24px;}
@@ -257,7 +258,7 @@ h3{
 .edu .courses{margin:10px 0 0; padding-left:19px; color:var(--muted); font-size:14.5px;
   columns:2; column-gap:32px;}
 .edu .courses li{margin-bottom:4px; break-inside:avoid;}
-.edu .courses li::marker{color:var(--accent);}
+.edu .courses li::marker{color:var(--red);}
 .edu .sub{color:var(--muted); font-size:14.5px; margin-top:3px; max-width:62ch;}
 
 /* ---------- contact / footer ---------- */
